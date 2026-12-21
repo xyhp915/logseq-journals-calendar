@@ -263,13 +263,13 @@ export default {
       }
 
       if (((t === id) || !t) && this.preferredDateFormat) {
-        const format = this.preferredDateFormat.replace('yyyy', 'YYYY').
-          replace('dd', 'DD').
-          replace('do', 'Do').
-          replace('EEEE', 'dddd').
-          replace('EEE', 'ddd').
-          replace('EE', 'dd').
-          replace('E', 'ddd')
+        // date-fns -> dayjs, single pass so a converted token is never rewritten again
+        const tokens = {
+          yyyy: 'YYYY', yy: 'YY',
+          EEEE: 'dddd', EEE: 'ddd', EE: 'ddd', E: 'ddd',
+          dd: 'DD', do: 'Do', d: 'D',
+        }
+        const format = this.preferredDateFormat.replace(/yyyy|yy|EEEE|EEE|EE|E|dd|do|d/g, x => tokens[x])
 
         t = dayjs(id).format(format)
       }
